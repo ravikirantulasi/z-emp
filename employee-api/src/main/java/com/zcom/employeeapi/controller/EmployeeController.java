@@ -23,7 +23,7 @@ public class EmployeeController {
         this.service = service;
     }
 
-    // 1. CREATE
+    
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Employee create(
@@ -34,7 +34,7 @@ public class EmployeeController {
         return service.create(request);
     }
 
-    // 2. GET BY ID
+    
     @GetMapping("/{id}")
     public Employee getById(
             @PathVariable Long id) {
@@ -42,14 +42,14 @@ public class EmployeeController {
         return service.getById(id);
     }
 
-    // 3. GET ALL
+    
     @GetMapping
     public List<Employee> getAll() {
 
         return service.getAll();
     }
 
-    // 4. UPDATE
+    
     @PutMapping("/{id}")
     public Employee update(
             @PathVariable Long id,
@@ -61,7 +61,7 @@ public class EmployeeController {
         return service.update(id, request);
     }
 
-    // 5. DELETE
+    
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(
